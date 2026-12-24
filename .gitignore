@@ -9,7 +9,6 @@ data/
 *.key
 *.log
 .DS_Store
-.claude/
 
 # Course PDFs, a real CV, old Firebase files and AI Studio logs. Never publish these.
 _private-not-for-github/
