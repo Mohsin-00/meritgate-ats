@@ -1,0 +1,510 @@
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --canvas: #fafafa;
+  --surface: #ffffff;
+  --sunken: #f4f4f5;
+  --hover: #fafafa;
+  --line: #e4e4e7;
+  --line-soft: #f4f4f5;
+  --ink: #18181b;
+  --soft: #3f3f46;
+  --muted: #6b6b74;
+  --brand: #047857;
+  --brand-soft: #ecfdf5;
+  --mark: #059669;
+  --danger: #be123c;
+  --danger-soft: #fff1f2;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --info: #0369a1;
+  --info-soft: #f0f9ff;
+}
+
+.dark {
+  color-scheme: dark;
+  --canvas: #0f0f11;
+  --surface: #18181b;
+  --sunken: #27272a;
+  --hover: #202023;
+  --line: #323238;
+  --line-soft: #27272a;
+  --ink: #fafafa;
+  --soft: #d4d4d8;
+  --muted: #a1a1aa;
+  --brand: #34d399;
+  --brand-soft: #0b2b22;
+  --mark: #10b981;
+  --danger: #fb7185;
+  --danger-soft: #35121b;
+  --warn: #fbbf24;
+  --warn-soft: #33240a;
+  --info: #7dd3fc;
+  --info-soft: #0c2636;
+}
+
+@theme inline {
+  --font-display: "Outfit Variable", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-hover: var(--hover);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-mark: var(--mark);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--ink);
+    background-color: var(--canvas);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  button:not(:disabled), [role="button"], label:has(input[type="file"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mark);
+    outline-offset: 2px;
+  }
+
+  dialog {
+    margin: auto;
+    color: inherit;
+  }
+
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+  }
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    color: var(--ink);
+    padding: 0.6rem 0.85rem;
+    font-size: 0.875rem;
+  }
+
+  .field::placeholder {
+    color: var(--muted);
+    opacity: 0.75;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--danger);
+  }
+
+  .field:disabled {
+    opacity: 0.6;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-architectural-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.card-interactive {
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-interactive:hover {
+  transform: translateY(-3px);
+  border-color: var(--muted);
+  box-shadow: 0 14px 32px -14px rgba(17, 17, 19, 0.1);
+}
+
+/* Tactile Sheen Button (compositor-only ::after translateX) */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  transform: translateX(260%) skewX(-18deg);
+  transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-sheen:hover {
+  box-shadow: 0 10px 24px -10px rgba(5, 150, 105, 0.45);
+}
+
+.btn-sheen:active {
+  transform: scale(0.975);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scaleFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes barGrowX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes barRiseY {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes progressSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes auraDrift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 16px, 0) scale(1.06);
+  }
+}
+
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes scorePop {
+  0% {
+    transform: scale(0.92);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes signalPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-scale-in {
+  animation: scaleFadeIn 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 240ms ease-out both;
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: barGrowX 740ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-svg-bar-rise {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: barRiseY 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-column {
+  transform-origin: center bottom;
+  animation: barRiseY 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gaugeDraw {
+  from { stroke-dashoffset: var(--length); }
+}
+.animate-gauge {
+  animation: gaugeDraw 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-progress-sweep {
+  transform-origin: left center;
+  animation: progressSweep 3600ms linear both;
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 6.5s ease-in-out infinite;
+}
+
+.animate-aura-drift {
+  animation: auraDrift 14s ease-in-out infinite;
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 6 8;
+  animation: flowDash 1.4s linear infinite;
+}
+
+.animate-score-pop {
+  animation: scorePop 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-signal-pulse {
+  animation: signalPulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.card-glass-dark {
+  transition:
+    transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms ease,
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-glass-dark:hover {
+  transform: translateY(-3px);
+  border-color: rgba(52, 211, 153, 0.4);
+  box-shadow: 0 24px 48px -18px rgba(5, 150, 105, 0.25);
+}
+
+/* Entrances end on "transform: none" so they never trap sticky or fixed children. */
+.animate-page {
+  animation: fadeSlideUp 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.stagger > * {
+  animation: fadeSlideUp 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 8) * 45ms);
+}
+.stagger > :nth-child(1) { --i: 0; }
+.stagger > :nth-child(2) { --i: 1; }
+.stagger > :nth-child(3) { --i: 2; }
+.stagger > :nth-child(4) { --i: 3; }
+.stagger > :nth-child(5) { --i: 4; }
+.stagger > :nth-child(6) { --i: 5; }
+.stagger > :nth-child(7) { --i: 6; }
+.stagger > :nth-child(8) { --i: 7; }
+
+dialog[open] {
+  animation: scaleFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+dialog[open]::backdrop {
+  animation: backdropFadeIn 200ms ease-out both;
+}
+
+@keyframes shake {
+  20%, 60% { transform: translateX(-5px); }
+  40%, 80% { transform: translateX(5px); }
+}
+.animate-shake {
+  animation: shake 340ms ease-in-out;
+}
+
+@keyframes bellRing {
+  15%, 55% { transform: rotate(14deg); }
+  35%, 75% { transform: rotate(-12deg); }
+}
+.animate-bell {
+  display: inline-block;
+  transform-origin: 50% 10%;
+  animation: bellRing 700ms ease-in-out;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(24px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+.animate-toast {
+  animation: toastIn 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.slide-highlight {
+  position: absolute;
+  pointer-events: none;
+  transition: left 280ms, top 280ms, width 280ms, height 280ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes skeletonSweep {
+  to { background-position: -200% 0; }
+}
+.skeleton {
+  background: linear-gradient(100deg, var(--sunken) 40%, var(--hover) 50%, var(--sunken) 60%) 0 0 / 200% 100%;
+  animation: skeletonSweep 1.5s linear infinite;
+}
+
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translate3d(0, -8vh, 0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 104vh, 0) rotate(var(--spin)); }
+}
+.confetti {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 13px;
+  border-radius: 2px;
+  animation: confettiFall var(--time) cubic-bezier(0.3, 0.2, 0.6, 1) var(--wait) both;
+}
+
+/* The new theme spreads out from the button that was pressed. */
+@keyframes themeReveal {
+  from { clip-path: circle(0 at var(--from-x, 100%) var(--from-y, 0)); }
+  to { clip-path: circle(150vmax at var(--from-x, 100%) var(--from-y, 0)); }
+}
+::view-transition-old(root) {
+  animation: none;
+}
+::view-transition-new(root) {
+  animation: themeReveal 520ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Keeps screen-reader-only labels inside scrolling tables, so they cannot widen the page. */
+.overflow-x-auto {
+  position: relative;
+}

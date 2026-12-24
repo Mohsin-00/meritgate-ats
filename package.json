@@ -1,0 +1,55 @@
+{
+  "name": "meritgate-ats",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Structured, bias-aware applicant tracking system with blind screening, BARS panel scoring and an audited PII vault.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --watch-path=server server/index.ts",
+    "build": "vite build",
+    "start": "node server/index.ts --production",
+    "seed": "node server/seed.ts",
+    "create-admin": "node server/createAdmin.ts",
+    "reset-password": "node server/resetPassword.ts",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test \"src/**/*.test.ts\"",
+    "test:api": "node --test \"server/**/*.test.ts\"",
+    "test": "npm run test:unit && npm run test:api",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "lucide-react": "^1.96.0",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
